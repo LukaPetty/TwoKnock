@@ -68,6 +68,8 @@ python3 alerts.py --test     # sends one real test alert, with a recent snapshot
 python3 alerts.py            # runs until you stop it
 ```
 
+On its very first start, TwoKnock may also alert about people seen in the last 5 minutes.
+
 To keep it running, see `examples/twoknock-alerts.service`. It runs as its own user with few rights.
 
 ## Set up the AI descriptions (optional)
