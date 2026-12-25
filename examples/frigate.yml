@@ -1,0 +1,24 @@
+# The parts of Frigate's config that matter for describe.py. Merge them into your own config by hand.
+# Checked against the documentation of Frigate 0.18.4. Other versions may use other names.
+genai:
+  twoknock:
+    provider: openai
+    base_url: http://127.0.0.1:11436/v1    # describe.py, as seen from Frigate (see README: Frigate in Docker)
+    api_key: "{FRIGATE_DESCRIBE_KEY}"      # the same value as DESCRIBE_KEY; any word when no key is set
+    model: your-vision-model
+    roles:
+      - descriptions
+
+objects:
+  genai:
+    enabled: true
+    objects:
+      - person
+    send_triggers:
+      tracked_object_end: false            # a request after the end is too late for sharp pictures
+      after_significant_updates: 4         # ask early, while the person is still there
+
+# Review summaries use the same "descriptions" role, and describe.py refuses them. Leave them off.
+review:
+  genai:
+    enabled: false

@@ -1,0 +1,27 @@
+# settings and secrets
+*.env
+.env*
+!*.env.example
+secrets/
+credentials/
+*.key
+*.pem
+*_token
+# the record of sent alerts and saved mute settings
+state/
+state.json*
+control.json*
+*.damaged
+# pictures and video
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.mp4
+snapshots/
+# Python and logs
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log

@@ -1,0 +1,33 @@
+# Example for the optional AI descriptions. Same folders as twoknock-alerts.service.
+# Remove the # from the lines about the keys you use, and leave those ..._FILE settings out of settings.env.
+[Unit]
+Description=TwoKnock: AI descriptions for Frigate events
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/twoknock/describe.py
+EnvironmentFile=/etc/twoknock/settings.env
+#LoadCredential=vision_key:/etc/twoknock/secrets/vision_key
+#Environment=VISION_KEY_FILE=%d/vision_key
+#LoadCredential=describe_key:/etc/twoknock/secrets/describe_key
+#Environment=DESCRIBE_KEY_FILE=%d/describe_key
+Restart=always
+RestartSec=10
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

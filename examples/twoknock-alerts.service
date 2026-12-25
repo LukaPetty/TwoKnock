@@ -1,0 +1,34 @@
+# Example. Expects the program in /opt/twoknock, settings in /etc/twoknock/settings.env and one
+# file per key in /etc/twoknock/secrets (owned by root, mode 600). systemd hands the keys to the service only.
+# With this file, leave PUSHOVER_TOKEN_FILE and PUSHOVER_USER_FILE out of settings.env.
+[Unit]
+Description=TwoKnock: two-step phone alerts for Frigate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/twoknock/alerts.py
+EnvironmentFile=/etc/twoknock/settings.env
+LoadCredential=pushover_token:/etc/twoknock/secrets/pushover_token
+LoadCredential=pushover_user:/etc/twoknock/secrets/pushover_user
+Environment=PUSHOVER_TOKEN_FILE=%d/pushover_token PUSHOVER_USER_FILE=%d/pushover_user
+StateDirectory=twoknock
+Restart=always
+RestartSec=10
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

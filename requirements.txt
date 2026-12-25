@@ -1,0 +1,2 @@
+# Only describe.py needs this. alerts.py uses the Python standard library alone.
+Pillow>=12.1
