@@ -195,6 +195,8 @@ This is a cleaned-up copy of alerts that run in one home. The tests pass, but th
 - the systemd files on a live system (only their syntax was checked)
 - a vision server in the cloud
 
+Part of a home AI called Myka. [How Myka fits together](https://github.com/LukaPetty/myka) shows the whole setup.
+
 ## License
 
 [MIT](LICENSE)
